@@ -1,0 +1,35 @@
+chunking:
+  text_chunk_size: 512
+  text_chunk_overlap: 64
+  image_tile_size: [224, 224]        # pixels per tile (W x H)
+  min_image_size_for_tiling: [448, 448]  # skip tiling if image is smaller
+
+embeddings:
+  text_model: "all-MiniLM-L6-v2"
+  image_model: "openai/clip-vit-base-patch32"
+  text_embedding_dim: 384
+  image_embedding_dim: 512
+
+chromadb:
+  persist_directory: "data/chroma_db"
+  text_collection_name: "text_chunks"
+  image_collection_name: "image_chunks"
+  top_k: 5
+  distance_metric: "cosine"          # cosine | l2 | ip
+
+llm:
+  provider: "groq"                   # groq | openai | huggingface
+  model_name: "llama-3.3-70b-versatile"  # Groq's fastest model
+  temperature: 0.2
+  max_tokens: 1024
+  system_prompt: >
+    You are a helpful assistant. Answer the user's question using only
+    the provided context. If the context does not contain enough information,
+    say "I don't have enough information to answer that."
+
+streamlit:
+  page_title: "Multimodal RAG"
+  page_icon: "🧠"
+  max_upload_size_mb: 50
+  show_retrieved_chunks: true
+  show_similarity_scores: true

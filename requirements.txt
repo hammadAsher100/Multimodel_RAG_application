@@ -1,0 +1,28 @@
+# Core
+streamlit>=1.35.0
+python-dotenv>=1.0.0
+pyyaml>=6.0.1
+tqdm>=4.66.0
+
+# Vector DB
+chromadb>=0.5.0
+
+# Embeddings
+sentence-transformers>=3.0.0
+transformers>=4.40.0
+torch>=2.2.0
+
+# Document loaders
+PyMuPDF>=1.24.0
+python-docx>=1.1.0
+Pillow>=10.0.0
+
+# LangChain (text splitter only)
+langchain>=0.2.0
+langchain-community>=0.2.0
+
+# LLM
+openai>=1.30.0
+
+# Utilities
+numpy>=1.26.0
